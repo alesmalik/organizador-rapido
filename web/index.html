@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="clave" content="__CLAVE__">
+  <title>Organizador Rápido</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <form id="form-origen">
+      <button type="button" id="btn-elegir-origen">Elegir carpeta…</button>
+      <input id="origen" placeholder="…o pega aquí la ruta de la carpeta origen y pulsa Enter" spellcheck="false">
+      <button>Abrir</button>
+    </form>
+    <div id="modo" role="group" aria-label="Modo">
+      <button data-modo="mover">Mover</button>
+      <button data-modo="copiar">Copiar</button>
+    </div>
+    <button id="btn-deshacer" title="Cmd+Z / Ctrl+Z">↩ Deshacer</button>
+  </header>
+
+  <main>
+    <section id="izquierda">
+      <div id="barra-lista">
+        <button id="btn-arriba" title="Carpeta superior">↑</button>
+        <span id="resumen">Elige una carpeta para empezar</span>
+        <button id="btn-recargar" title="Volver a leer la carpeta">⟳</button>
+      </div>
+      <ul id="lista"></ul>
+    </section>
+
+    <aside>
+      <h2>Destinos</h2>
+      <ol id="destinos"></ol>
+      <form id="form-destino">
+        <button type="button" id="btn-elegir-destino">+ Añadir carpeta…</button>
+        <input id="destino" placeholder="o pega una ruta y pulsa Enter" spellcheck="false">
+      </form>
+      <details>
+        <summary>Preset de mi librería</summary>
+        <input id="base-preset" placeholder="Ruta de la carpeta de tu librería" spellcheck="false">
+        <button id="btn-preset">Añadir las 11 subcarpetas</button>
+        <p>Crea las que falten dentro de esa carpeta.</p>
+      </details>
+      <h2>Registro de la sesión</h2>
+      <ul id="registro"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    <div id="sonando">Nada sonando</div>
+    <audio id="audio" controls preload="auto"></audio>
+    <div id="ayuda">Espacio play/pausa · ↑↓ navegar · 1–9, 0 enviar · ⌘/⇧+clic varios · ⌘A todo · ⌘Z deshacer</div>
+  </footer>
+  <div id="aviso" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
